@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TelcoVantage Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #061a12;
+      --bg-2: #0b2419;
+      --panel: rgba(8, 33, 23, 0.82);
+      --panel-2: rgba(11, 45, 31, 0.72);
+      --line: rgba(173, 255, 220, 0.12);
+      --line-strong: rgba(173, 255, 220, 0.22);
+      --text: #effbf5;
+      --muted: #bdd7ca;
+      --soft: #8eb8a6;
+      --accent: #00704a;
+      --accent-2: #0f8f63;
+      --accent-3: #38d39f;
+      --glow: rgba(56, 211, 159, 0.18);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 211, 159, 0.16), transparent 24%),
+        radial-gradient(circle at 88% 9%, rgba(0, 112, 74, 0.26), transparent 20%),
+        radial-gradient(circle at 50% 120%, rgba(56, 211, 159, 0.08), transparent 34%),
+        linear-gradient(135deg, #03110b 0%, #072016 38%, #0a291d 68%, #04130d 100%);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 120px 120px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
+      opacity: 0.42;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+    }
+
+    .orb.one {
+      width: 340px;
+      height: 340px;
+      left: -80px;
+      top: 80px;
+      background: rgba(56, 211, 159, 0.14);
+    }
+
+    .orb.two {
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      top: -40px;
+      background: rgba(0, 112, 74, 0.2);
+    }
+
+    .orb.three {
+      width: 360px;
+      height: 360px;
+      left: 50%;
+      bottom: -180px;
+      transform: translateX(-50%);
+      background: rgba(56, 211, 159, 0.12);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1320px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 56px);
+      border-radius: 34px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(115deg, rgba(6, 24, 17, 0.96) 0%, rgba(5, 21, 15, 0.82) 38%, rgba(0, 112, 74, 0.18) 100%),
+        radial-gradient(circle at 80% 18%, rgba(56, 211, 159, 0.14), transparent 22%);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.68fr);
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.02) 50%, transparent 100%);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .hero-left,
+    .hero-right {
+      position: relative;
+      padding: 56px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(8, 51, 35, 0.52);
+      color: #d2fff0;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-size: 12px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 16px var(--accent-3);
+    }
+
+    h1 {
+      margin: 24px 0 18px;
+      max-width: 9ch;
+      font-size: clamp(3.8rem, 8.5vw, 7.8rem);
+      line-height: 0.93;
+      letter-spacing: -0.055em;
+      font-weight: 700;
+      color: #f6fff9;
+      text-wrap: balance;
+    }
+
+    .lead {
+      max-width: 56ch;
+      margin: 0;
+      font-size: 1.16rem;
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+      max-width: 760px;
+    }
+
+    .stat {
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background: rgba(8, 38, 27, 0.64);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      color: #f3fff8;
+      font-weight: 600;
+    }
+
+    .hero-right {
+      border-left: 1px solid rgba(173, 255, 220, 0.08);
+      background: linear-gradient(180deg, rgba(8, 33, 23, 0.54), rgba(3, 17, 11, 0.3));
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .glass-note {
+      width: 100%;
+      padding: 28px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(14, 56, 39, 0.62), rgba(5, 27, 18, 0.82));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .glass-note h2 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .glass-note p,
+    .glass-note li {
+      color: var(--muted);
+    }
+
+    .glass-note ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+    }
+
+    .content {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      grid-column: span 6;
+      position: relative;
+      padding: 28px 28px 26px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(7, 29, 20, 0.88), rgba(7, 25, 18, 0.78));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    }
+
+    .card.full {
+      grid-column: span 12;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      background: rgba(0, 112, 74, 0.24);
+      border: 1px solid rgba(56, 211, 159, 0.18);
+      color: #cbffeb;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.62rem;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #f5fff9;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 9px;
+    }
+
+    strong {
+      color: #ffffff;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      padding: 24px;
+      border-radius: 24px;
+      margin-top: 18px;
+      background: rgba(6, 42, 28, 0.6);
+      border: 1px solid var(--line);
+    }
+
+    .contact-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      color: var(--soft);
+      margin-bottom: 6px;
+    }
+
+    .contact-value {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #f6fff9;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #effff7;
+      font-weight: 700;
+      background: linear-gradient(180deg, #0f8f63, #00704a);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 16px 30px rgba(0, 112, 74, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 40px rgba(0, 112, 74, 0.42);
+    }
+
+    .footer {
+      padding: 22px 12px 4px;
+      text-align: center;
+      color: var(--soft);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1120px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-right {
+        border-left: 0;
+        border-top: 1px solid rgba(173, 255, 220, 0.08);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .shell {
+        width: min(100% - 18px, 1320px);
+        padding-top: 10px;
+      }
+
+      .hero-left,
+      .hero-right,
+      .card {
+        padding: 22px;
+      }
+
+      .hero {
+        border-radius: 26px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .card.full {
+        grid-column: span 12;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 14vw, 4.8rem);
+        max-width: 100%;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-link {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-left">
+        <div>
+          <div class="eyebrow">Official Privacy Policy</div>
+          <h1>TelcoVantage Privacy Policy</h1>
+          <p class="lead">
+            TelcoVantage respects your privacy. This page explains what information may be collected through the application,
+            how it is used for telecom teardown operations, and the steps taken to protect operational records, submission history,
+            and field evidence across authorized project teams.
+          </p>
+
+          <div class="hero-meta">
+            <div class="stat">
+              <div class="stat-label">Effective Date</div>
+              <div class="stat-value">April 14, 2026</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Application Type</div>
+              <div class="stat-value">Operational Field Platform</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Access Level</div>
+              <div class="stat-value">Authorized Personnel Only</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="glass-note">
+          <h2>Designed for accountable field operations.</h2>
+          <p>
+            This policy covers the handling of project records, operational logs, image evidence, team submissions,
+            and limited technical information necessary to run TelcoVantage securely and reliably.
+          </p>
+          <ul>
+            <li>Project, pole, node, and span documentation</li>
+            <li>Evidence-based teardown reporting</li>
+            <li>Controlled operational access and audit visibility</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content">
+      <article class="card">
+        <div class="section-number">1</div>
+        <h2>Information We Collect</h2>
+        <p>When authorized personnel use TelcoVantage, the application may collect the following categories of information:</p>
+        <ul>
+          <li><strong>Operational records</strong> such as project details, node IDs, pole and span identifiers, teardown status, timestamps, and submitted reports.</li>
+          <li><strong>Recovery data</strong> including cable recovery measurements, unrecovered cable details, recovery reasons, and component collection counts.</li>
+          <li><strong>Image evidence</strong> such as before photos, after photos, pole tag photos, and supporting photos for missing or unrecovered cable.</li>
+          <li><strong>User and team details</strong> needed to identify report submissions, track accountability, and manage field operations.</li>
+          <li><strong>Technical data</strong> including device type, operating system information, app diagnostics, and limited logs necessary for app reliability and security.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="section-number">2</div>
+        <h2>How We Use Information</h2>
+        <p>We use collected information to operate and improve TelcoVantage, including to:</p>
+        <ul>
+          <li>Manage and document telecom teardown activities.</li>
+          <li>Verify completion of field operations and supporting evidence.</li>
+          <li>Track cable and component recovery across projects, nodes, poles, and spans.</li>
+          <li>Maintain audit trails, operational accountability, and project reporting.</li>
+          <li>Improve app performance, stability, and security.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="section-number">3</div>
+        <h2>Image and Evidence Handling</h2>
+        <p>
+          TelcoVantage allows authorized users to upload field images for operational verification. These may include before-and-after photos,
+          pole tag images, and supporting evidence related to missing or unrecovered cable. These records are used strictly for documentation,
+          validation, reporting, audit, and contract compliance purposes.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="section-number">4</div>
+        <h2>Data Sharing</h2>
+        <p>We do not sell personal information. Data may be shared only when necessary with:</p>
+        <ul>
+          <li>The organization operating TelcoVantage.</li>
+          <li>Authorized administrators, managers, supervisors, and approved field operations personnel.</li>
+          <li>Trusted service providers involved in hosting, storage, maintenance, or security of the platform.</li>
+          <li>Authorities or legal entities when disclosure is required by law or necessary to protect rights, security, or operational integrity.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="section-number">5</div>
+        <h2>Data Retention</h2>
+        <p>
+          Information is retained only for as long as reasonably necessary to support operations, contractual obligations, audit requirements,
+          legal compliance, dispute resolution, and internal reporting, or as required by the organization using the application.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="section-number">6</div>
+        <h2>Data Security</h2>
+        <p>
+          We use reasonable administrative, organizational, and technical safeguards designed to protect information from unauthorized access,
+          misuse, alteration, disclosure, or destruction. However, no transmission method or storage system can be guaranteed to be completely secure.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="section-number">7</div>
+        <h2>Authorized Use Only</h2>
+        <p>
+          TelcoVantage is intended for authorized business users, subcontractor teams, and field personnel engaged in telecom infrastructure teardown operations.
+          The application is not intended for public consumer use.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="section-number">8</div>
+        <h2>Children’s Privacy</h2>
+        <p>
+          TelcoVantage is not directed to children and is not intended for use by individuals under the age of 13.
+        </p>
+      </article>
+
+      <article class="card full">
+        <div class="section-number">9</div>
+        <h2>Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. Any changes will be posted on this page together with the updated effective date.
+        </p>
+      </article>
+
+      <article class="card full">
+        <div class="section-number">10</div>
+        <h2>Contact Us</h2>
+        <p>
+          If you have questions about this Privacy Policy or requests relating to data handled through TelcoVantage, contact the organization using the details below.
+        </p>
+        <div class="contact-box">
+          <div>
+            <div class="contact-label">Company</div>
+            <div class="contact-value">TelcoVantage</div>
+            <div class="contact-label" style="margin-top: 16px;">Email</div>
+            <div class="contact-value">info@telcovantage.com</div>
+          </div>
+          <a class="contact-link" href="mailto:info@telcovantage.com">Email Privacy Team</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer">
+      © 2026 TelcoVantage. Privacy Policy for operational and field reporting services.
+    </div>
+  </main>
+</body>
+</html>
